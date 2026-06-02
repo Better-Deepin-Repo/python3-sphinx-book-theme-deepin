@@ -1,0 +1,135 @@
+From: Josenilson Ferreira da Silva <nilsonfsilva@hotmail.com>
+Date: Fri, 22 Nov 2024 23:26:38 -0300
+Subject: Make the documentation build reproducibly
+
+- Use equation* environment instead of equation.
+- Remove folium, it uses uuid4 which is not reproducible.
+
+Forwarded: not-needed
+---
+ docs/content/notebooks.md                | 44 --------------------------------
+ docs/reference/notebooks.md              | 39 ----------------------------
+ docs/reference/special-theme-elements.md |  4 +--
+ 3 files changed, 2 insertions(+), 85 deletions(-)
+
+diff --git a/docs/content/notebooks.md b/docs/content/notebooks.md
+index e2a8221..495673a 100644
+--- a/docs/content/notebooks.md
++++ b/docs/content/notebooks.md
+@@ -208,50 +208,6 @@ Testing margins before headers
+ 
+ +++
+ 
+-## Interactive outputs
+-
+-We can even do the same for *interactive* material. Below we'll display a map using [folium](https://python-visualization.github.io/folium/). When the notebook
+-is converted to Markdown, the code for creating the interactive map is retained.
+-
+-**Note that this will only work for some packages.** They need to be able to output standalone HTML/Javascript, and not
+-depend on an underlying Python kernel to work.
+-
+-```{code-cell} ipython3
+-import folium
+-```
+-
+-```{code-cell} ipython3
+-m = folium.Map(
+-    location=[45.372, -121.6972],
+-    zoom_start=12,
+-    tiles='Stamen Terrain',
+-    attr="Placeholder attr"
+-)
+-
+-folium.Marker(
+-    location=[45.3288, -121.6625],
+-    popup='Mt. Hood Meadows',
+-    icon=folium.Icon(icon='cloud'),
+-    attr="Placeholder attr"
+-).add_to(m)
+-
+-folium.Marker(
+-    location=[45.3311, -121.7113],
+-    popup='Timberline Lodge',
+-    icon=folium.Icon(color='green')
+-).add_to(m)
+-
+-folium.Marker(
+-    location=[45.3300, -121.6823],
+-    popup='Some Other Location',
+-    icon=folium.Icon(color='red', icon='info-sign'),
+-    attr="Placeholder attr"
+-).add_to(m)
+-
+-
+-m
+-```
+-
+ ## Rich outputs from notebook cells
+ 
+ +++
+diff --git a/docs/reference/notebooks.md b/docs/reference/notebooks.md
+index da2b792..49363b5 100644
+--- a/docs/reference/notebooks.md
++++ b/docs/reference/notebooks.md
+@@ -175,45 +175,6 @@ Styler(df, uuid="1").\
+ 
+ ## Interactive outputs
+ 
+-### Folium
+-
+-```{code-cell} ipython3
+-import folium
+-```
+-
+-```{code-cell} ipython3
+-m = folium.Map(
+-    location=[45.372, -121.6972],
+-    zoom_start=12,
+-    tiles='Stamen Terrain',
+-    attr="Placeholder attr"
+-)
+-
+-folium.Marker(
+-    location=[45.3288, -121.6625],
+-    popup='Mt. Hood Meadows',
+-    icon=folium.Icon(icon='cloud'),
+-    attr="Placeholder attr"
+-).add_to(m)
+-
+-folium.Marker(
+-    location=[45.3311, -121.7113],
+-    popup='Timberline Lodge',
+-    icon=folium.Icon(color='green'),
+-    attr="Placeholder attr"
+-).add_to(m)
+-
+-folium.Marker(
+-    location=[45.3300, -121.6823],
+-    popup='Some Other Location',
+-    icon=folium.Icon(color='red', icon='info-sign'),
+-    attr="Placeholder attr"
+-).add_to(m)
+-
+-
+-m
+-```
+-
+ ## Stdout
+ 
+ ```{code-cell} ipython3
+diff --git a/docs/reference/special-theme-elements.md b/docs/reference/special-theme-elements.md
+index c641c5e..17f819d 100644
+--- a/docs/reference/special-theme-elements.md
++++ b/docs/reference/special-theme-elements.md
+@@ -80,9 +80,9 @@ Here's a full-width admonition!
+ 
+ ### Mathematics
+ 
+-\begin{equation}
++\begin{equation*}
+   \int_0^\infty \frac{x^3}{e^x-1}\,dx = \frac{\pi^4}{15}
+-\end{equation}
++\end{equation*}
+ 
+ $$
+   \int_0^\infty \frac{x^3}{e^x-1}\,dx = \frac{\pi^4}{15}

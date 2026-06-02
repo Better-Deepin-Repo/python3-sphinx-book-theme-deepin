@@ -1,0 +1,24 @@
+From: Dmitry Shachnev <mitya57@debian.org>
+Date: Sat, 2 May 2026 17:36:52 +0300
+Subject: Make more Sphinx deprecation warnings non-fatal
+
+Forwarded: not-needed
+---
+ pyproject.toml | 4 ++++
+ 1 file changed, 4 insertions(+)
+
+diff --git a/pyproject.toml b/pyproject.toml
+index b809ae3..1d8c39c 100644
+--- a/pyproject.toml
++++ b/pyproject.toml
+@@ -31,6 +31,10 @@ filterwarnings = [
+   'ignore:Argument "parser_name" will be removed in Docutils 2.0.:PendingDeprecationWarning',
+   # RemovedInSphinx11Warning triggered in sphinx -- ultimately should be fixed
+   "ignore:'sphinx_book_theme._transforms.HandleFootnoteTransform.app' is deprecated.:PendingDeprecationWarning",
++  "ignore:'myst_nb.sphinx_.Parser.env' is deprecated.:DeprecationWarning",
++  "ignore:'sphinx.environment.BuildEnvironment.app' is deprecated.:PendingDeprecationWarning",
++  "ignore:'myst_nb.sphinx_.SelectMimeType.app' is deprecated.:PendingDeprecationWarning",
++  "ignore:'myst_nb.ext.glue.crossref.ReplacePendingGlueReferences.app' is deprecated.:PendingDeprecationWarning",
+ ]
+ 
+ [project]

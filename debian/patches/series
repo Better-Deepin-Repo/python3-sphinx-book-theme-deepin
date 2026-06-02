@@ -1,0 +1,8 @@
+changed-build-backend.patch
+remove-unpackaged-extensions.patch
+docs-use-local-intersphinx.patch
+fix-reprotest.patch
+webpack-reduce-dependencies.patch
+no-external-resources.patch
+use-packaged-mathjax.patch
+sphinx-warnings.patch

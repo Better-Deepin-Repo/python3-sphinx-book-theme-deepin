@@ -1,0 +1,64 @@
+From: Colin Watson <cjwatson@debian.org>
+Date: Wed, 20 Nov 2024 08:49:25 +0100
+Subject: Avoid unpackaged webpack dependencies
+
+Forwarded: not-needed
+Last-Update: 2024-11-24
+---
+ src/sphinx_book_theme/assets/scripts/index.js |  2 +-
+ webpack.config.js                             | 13 +------------
+ 2 files changed, 2 insertions(+), 13 deletions(-)
+
+diff --git a/src/sphinx_book_theme/assets/scripts/index.js b/src/sphinx_book_theme/assets/scripts/index.js
+index 372e263..570716c 100644
+--- a/src/sphinx_book_theme/assets/scripts/index.js
++++ b/src/sphinx_book_theme/assets/scripts/index.js
+@@ -1,6 +1,6 @@
+ // Import CSS variables
+ // ref: https://css-tricks.com/getting-javascript-to-talk-to-css-and-sass/
+-import "../styles/index.scss";
++import "../styles/css/index.css";
+ 
+ /**
+  * A helper function to load scripts when the DOM is loaded.
+diff --git a/webpack.config.js b/webpack.config.js
+index 840515b..84dfadb 100644
+--- a/webpack.config.js
++++ b/webpack.config.js
+@@ -1,9 +1,6 @@
+ // Webpack configuration for sphinx-book-theme
+ const { resolve } = require("path");
+ const MiniCssExtractPlugin = require("mini-css-extract-plugin");
+-const CssMinimizerPlugin = require("css-minimizer-webpack-plugin"); // Compile our translation files
+-const { exec } = require("child_process");
+-exec("python src/sphinx_book_theme/_compile_translations.py");
+ 
+ // Paths for various assets (sources and destinations)
+ const staticPath = resolve(
+@@ -21,11 +20,10 @@ module.exports = {
+     filename: "scripts/[name].js",
+     path: staticPath,
+   },
+-  optimization: { minimizer: ["...", new CssMinimizerPlugin()] },
+   module: {
+     rules: [
+       {
+-        test: /\.scss$/,
++        test: /\.css$/,
+         use: [
+           { loader: MiniCssExtractPlugin.loader },
+           // Interprets `@import` and `url()` like `import/require()` and will resolve them
+@@ -35,13 +33,6 @@ module.exports = {
+               url: false,
+             },
+           },
+-          {
+-            // Loads a SASS/SCSS file and compiles it to CSS
+-            loader: "sass-loader",
+-            options: {
+-              sassOptions: { outputStyle: "expanded" },
+-            },
+-          },
+         ],
+       },
+     ],
