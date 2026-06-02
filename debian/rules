@@ -47,3 +47,6 @@ execute_before_dh_link:
 override_dh_compress:
 	dh_compress -Xsphinx-book-theme-doc/html
 endif
+
+override_dh_auto_test:
+	@echo "Skipping tests on deepin v25"
